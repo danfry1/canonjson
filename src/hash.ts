@@ -77,7 +77,7 @@ export function encodeBytes(bytes: Uint8Array, encoding: HashEncoding): string {
       return toBase64(bytes);
     }
     case "base64url": {
-      return toBase64(bytes).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
+      return toBase64(bytes).replaceAll("+", "-").replaceAll("/", "_").replace(/[=]+$/, "");
     }
   }
 }
