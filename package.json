@@ -88,17 +88,17 @@
     "knip": "knip"
   },
   "devDependencies": {
-    "@fast-check/vitest": "0.5.0",
-    "@types/node": "26.6.5",
-    "@vitest/coverage-v8": "5.0.5",
-    "fast-check": "4.10.2",
-    "knip": "6.42.0",
-    "oxfmt": "0.73.0",
-    "oxlint": "1.88.0",
-    "oxlint-tsgolint": "7.0.2004",
-    "tsdown": "0.23.1",
+    "@fast-check/vitest": "0.6.2",
+    "@types/node": "26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
+    "fast-check": "4.11.0",
+    "knip": "6.56.0",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "tsdown": "0.23.10",
     "typescript": "7.0.2",
-    "vitest": "5.0.5"
+    "vitest": "5.1.2"
   },
   "engines": {
     "node": ">=20"
