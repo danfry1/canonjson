@@ -47,8 +47,8 @@ const FAST_PATH_MAX_LENGTH = 64;
 const LONE_SURROGATE = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/;
 const isWellFormed: (s: string) => boolean =
   typeof String.prototype.isWellFormed === "function"
-    ? (s) => s.isWellFormed()
-    : (s) => !LONE_SURROGATE.test(s);
+    ? (s): boolean => s.isWellFormed()
+    : (s): boolean => !LONE_SURROGATE.test(s);
 
 type Callable = (this: unknown, ...args: readonly unknown[]) => unknown;
 
@@ -106,9 +106,19 @@ export function canonicalize(value: unknown, options: CanonicalizeOptions = {}):
     cursor: [],
     seen: undefined,
   };
-  let out: string | undefined = undefined;
+  const out = serializeRoot(value, ctx);
+  if (out === undefined) {
+    throw new CanonJsonError(`canonjson: cannot canonicalize a top-level ${typeof value}`, {
+      code: "unserializable_value",
+      path: [],
+    });
+  }
+  return out;
+}
+
+function serializeRoot(value: unknown, ctx: Ctx): string | undefined {
   try {
-    out = serialize(value, "", ctx);
+    return serialize(value, "", ctx);
   } catch (error) {
     // A stack overflow past a user-raised maxDepth is still a depth failure; report it as one.
     if (error instanceof RangeError) {
@@ -124,13 +134,6 @@ export function canonicalize(value: unknown, options: CanonicalizeOptions = {}):
     }
     throw error;
   }
-  if (out === undefined) {
-    throw new CanonJsonError(`canonjson: cannot canonicalize a top-level ${typeof value}`, {
-      code: "unserializable_value",
-      path: [],
-    });
-  }
-  return out;
 }
 
 function applyToJSON(value: unknown, key: string): unknown {
